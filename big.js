@@ -974,7 +974,7 @@
    */
   P.toNumber = function () {
     var n = +stringify(this, true, true);
-    if (this.constructor.strict === true && !this.eq(n.toString())) {
+    if (this.constructor.strict === true && (!isFinite(n) || !this.eq(n.toString()))) {
       throw Error(NAME + 'Imprecise conversion');
     }
     return n;

@@ -77,6 +77,16 @@ test('toNumber', function () {
 
   Big.strict = true;
 
+  ['1e309', '-1e309'].forEach(function (value) {
+    var message;
+    try {
+      new Big(value).toNumber();
+    } catch (e) {
+      message = e.message;
+    }
+    test.areEqual('[big.js] Imprecise conversion', message);
+  });
+
   test.isException(function () {new Big(n).toNumber()}, "new Big(n).toNumber()");
 
   test.isException(function () {new Big(0).toNumber()}, "new Big(0).toNumber()");
